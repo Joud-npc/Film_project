@@ -1,0 +1,24 @@
+@model IEnumerable<Films_project.Models.Film>
+@{
+    ViewData["Title"] = "Films";
+}
+<h1>Films</h1>
+<p><a class="btn btn-primary" asp-action="Create">Ajouter un film</a></p>
+<div class="row">
+    @foreach(var film in Model) {
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                @if(!string.IsNullOrEmpty(film.ImageUrl)) {
+                    <img class="card-img-top" src="@film.ImageUrl" alt="@film.Title" />
+                }
+                <div class="card-body">
+                    <h5 class="card-title">@film.Title</h5>
+                    <p class="card-text">@film.Genre</p>
+                    <a asp-action="Details" asp-route-id="@film.Id" class="btn btn-sm btn-outline-primary">Détails</a>
+                    <a asp-action="Edit" asp-route-id="@film.Id" class="btn btn-sm btn-warning">Modifier</a>
+                    <a asp-action="Delete" asp-route-id="@film.Id" class="btn btn-sm btn-danger">Supprimer</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

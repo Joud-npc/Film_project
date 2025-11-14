@@ -1,0 +1,8 @@
+@model Films_project.Models.Film
+<h1>Supprimer : @Model.Title</h1>
+<p>Voulez-vous vraiment supprimer ce film ?</p>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>
